@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35e6c75941e859042b94ffb585eca30c, type: 3}
+  m_Name: Biome_Countryside
+  m_EditorClassIdentifier: Assembly-CSharp::TinyRoadTrip.Gameplay.SceneryBiome
+  groundLeft: {fileID: 21300000, guid: 372f922f617740a4bb41b21a6812bd68, type: 3}
+  groundRight: {fileID: 21300000, guid: 372f922f617740a4bb41b21a6812bd68, type: 3}
+  spacing: {x: 0.1, y: 0.9}
+  props:
+  - sprite: {fileID: 21300000, guid: 0bdd7dab0e0314e45acab362b62ddb7c, type: 3}
+    weight: 3
+    side: 0
+    scale: {x: 0.7, y: 1.05}
+    kerbGap: {x: 0.05, y: 0.35}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: ee6abc9978f106e47977df21dc442749, type: 3}
+    weight: 2
+    side: 0
+    scale: {x: 0.7, y: 1}
+    kerbGap: {x: 0.05, y: 0.35}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 8908a4171c8957d469fc64020e8430ab, type: 3}
+    weight: 1
+    side: 0
+    scale: {x: 0.65, y: 0.95}
+    kerbGap: {x: 0.05, y: 0.3}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 4c9e9f21c74c1e54aa361f9229816ccc, type: 3}
+    weight: 2
+    side: 0
+    scale: {x: 0.7, y: 1}
+    kerbGap: {x: 0.05, y: 0.35}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 7a8cbfbdec340814ba4439913543d861, type: 3}
+    weight: 2
+    side: 0
+    scale: {x: 0.7, y: 0.95}
+    kerbGap: {x: 0.1, y: 0.3}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 8ed96caecd1b2e14eadd15c42fe86de1, type: 3}
+    weight: 1
+    side: 0
+    scale: {x: 0.5, y: 0.9}
+    kerbGap: {x: 0.1, y: 0.4}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 0f2f23f31c7a01443bfe24fb2e33b0cc, type: 3}
+    weight: 0.7
+    side: 0
+    scale: {x: 0.8, y: 0.95}
+    kerbGap: {x: 0.1, y: 0.3}
+    facesRoad: 0
