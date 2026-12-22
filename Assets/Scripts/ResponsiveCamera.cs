@@ -12,10 +12,10 @@ public class ResponsiveCamera : MonoBehaviour
     public float referenceOrthographicSize = 5f;
 
     [Header("Safe Gameplay Area")]
-    // Half-width (world units) that must always be visible: all lanes plus most of the
-    // road's white edge lines (road spans ±2.81). Larger values leave a gap above the
-    // road on 20:9 phones, because the road sprite only covers y <= 4.875 while scrolling.
-    public float safeHalfWidth = 2.75f;
+    // Half-width (world units) that must always be visible: the road (2.81 each way) plus
+    // a strip of scenery on each side. BackgroundScroller adds road copies above and below,
+    // and the Spawner's lanes sit above the top of the view on every phone at this width.
+    public float safeHalfWidth = 3.7f;
 
     private Camera cam;
     private int lastScreenWidth;

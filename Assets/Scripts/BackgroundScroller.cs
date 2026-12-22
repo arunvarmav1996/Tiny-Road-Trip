@@ -55,13 +55,32 @@ public class BackgroundScroller : MonoBehaviour
         if (body != null) body.simulated = false;
 
         SpriteRenderer sprite = GetComponent<SpriteRenderer>();
-        loopHeight = sprite.bounds.size.y / sprite.sprite.rect.height * loopPixels;
+        float pixelHeight = sprite.bounds.size.y / sprite.sprite.rect.height;
+        loopHeight = pixelHeight * loopPixels;
+
+        // One image is shorter than the zoomed-out view plus the loop. A whole number of repeats apart, copies line up.
+        int repeats = Mathf.FloorToInt(sprite.sprite.rect.height / loopPixels);
+        float copyOffset = pixelHeight * loopPixels * repeats / transform.lossyScale.y;
+        CreateCopy(sprite, copyOffset);
+        CreateCopy(sprite, -copyOffset);
 
         if (speedController != null)
         {
             multiplier = speedController.Multiplier;
             speedController.MultiplierChanged += ApplySpeedMultiplier;
         }
+    }
+
+    private void CreateCopy(SpriteRenderer original, float localY)
+    {
+        var copy = new GameObject(name + " copy").AddComponent<SpriteRenderer>();
+        copy.transform.SetParent(transform, false);
+        copy.transform.localPosition = new Vector3(0f, localY, 0f);
+        copy.sprite = original.sprite;
+        copy.sharedMaterial = original.sharedMaterial;
+        copy.color = original.color;
+        copy.sortingLayerID = original.sortingLayerID;
+        copy.sortingOrder = original.sortingOrder;
     }
 
     void OnDestroy()

@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35e6c75941e859042b94ffb585eca30c, type: 3}
+  m_Name: Biome_Beach
+  m_EditorClassIdentifier: Assembly-CSharp::TinyRoadTrip.Gameplay.SceneryBiome
+  groundLeft: {fileID: 21300000, guid: 6e117ed5c1a55b145ba21f0ba83a5382, type: 3}
+  groundRight: {fileID: 21300000, guid: a69cbea555930654584994c63bd865bc, type: 3}
+  spacing: {x: 0.15, y: 0.9}
+  props:
+  - sprite: {fileID: 21300000, guid: 87dffb54607e1f947a99d879ae61b91c, type: 3}
+    weight: 3
+    side: 1
+    scale: {x: 0.65, y: 0.9}
+    kerbGap: {x: 0.03, y: 0.3}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: f00896136c0394d44bfcb33025101c92, type: 3}
+    weight: 1.5
+    side: 1
+    scale: {x: 0.65, y: 0.8}
+    kerbGap: {x: 0.1, y: 0.3}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 79e48ec03a8f91648a4383070849f6e3, type: 3}
+    weight: 1.5
+    side: 1
+    scale: {x: 0.65, y: 0.8}
+    kerbGap: {x: 0.1, y: 0.3}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: e65becead2587664f8e24bed3b81a70c, type: 3}
+    weight: 1.5
+    side: 1
+    scale: {x: 0.7, y: 0.85}
+    kerbGap: {x: 0.1, y: 0.4}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 9fbf63d2a9926374fac23c758dc3ba92, type: 3}
+    weight: 1.5
+    side: 1
+    scale: {x: 0.5, y: 0.7}
+    kerbGap: {x: 0.1, y: 0.5}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 8ed96caecd1b2e14eadd15c42fe86de1, type: 3}
+    weight: 0.7
+    side: 1
+    scale: {x: 0.4, y: 0.7}
+    kerbGap: {x: 0.1, y: 0.4}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: e92b6758f80f71f4eb810507522d7ca6, type: 3}
+    weight: 2
+    side: 2
+    scale: {x: 0.5, y: 0.8}
+    kerbGap: {x: 0.5, y: 0.7}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 0c3590544d70ca547ad22e9ea89de55e, type: 3}
+    weight: 0.6
+    side: 2
+    scale: {x: 0.55, y: 0.65}
+    kerbGap: {x: 0.5, y: 0.6}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: b9ad7ee577412d64bb129f4c9ed0c6ce, type: 3}
+    weight: 1.3
+    side: 2
+    scale: {x: 0.8, y: 0.95}
+    kerbGap: {x: 0.48, y: 0.65}
+    facesRoad: 0
+  - sprite: {fileID: 21300000, guid: 9fbf63d2a9926374fac23c758dc3ba92, type: 3}
+    weight: 1.3
+    side: 2
+    scale: {x: 0.35, y: 0.45}
+    kerbGap: {x: 0.02, y: 0.08}
+    facesRoad: 0

@@ -780,4 +780,35 @@ namespace TinyRoadTrip.Gameplay.Tests
             }
         }
     }
+
+    public class SceneryRouteTests
+    {
+        [Test]
+        public void Biomes_FollowInOrderAndStartOver()
+        {
+            Assert.AreEqual(0, SceneryRoute.BiomeIndex(0, 1000, 3));
+            Assert.AreEqual(0, SceneryRoute.BiomeIndex(999.9, 1000, 3));
+            Assert.AreEqual(1, SceneryRoute.BiomeIndex(1000, 1000, 3));
+            Assert.AreEqual(2, SceneryRoute.BiomeIndex(2500, 1000, 3));
+            Assert.AreEqual(0, SceneryRoute.BiomeIndex(3000, 1000, 3));
+        }
+
+        [Test]
+        public void BiomeIndex_IsSafeWithBadSettings()
+        {
+            Assert.AreEqual(0, SceneryRoute.BiomeIndex(5000, 0, 3));
+            Assert.AreEqual(0, SceneryRoute.BiomeIndex(5000, 1000, 0));
+            Assert.AreEqual(0, SceneryRoute.BiomeIndex(-10, 1000, 3));
+        }
+
+        [Test]
+        public void Density_RisesWithDistanceThenHolds()
+        {
+            Assert.AreEqual(0.4f, SceneryRoute.Density(0, 3000, 0.4f), 1e-4f);
+            Assert.AreEqual(0.7f, SceneryRoute.Density(1500, 3000, 0.4f), 1e-4f);
+            Assert.AreEqual(1f, SceneryRoute.Density(3000, 3000, 0.4f), 1e-4f);
+            Assert.AreEqual(1f, SceneryRoute.Density(9000, 3000, 0.4f), 1e-4f);
+            Assert.AreEqual(1f, SceneryRoute.Density(0, 0, 0.4f), 1e-4f);
+        }
+    }
 }
