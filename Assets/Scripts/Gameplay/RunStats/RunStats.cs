@@ -53,6 +53,7 @@ namespace TinyRoadTrip.Gameplay
         private long shownStep = -1;
         private int bestCombo;
         private bool finished;
+        private double bestBeforeRun;
 
         public double Meters => run.TotalMeters;
         public bool HasResult { get; private set; }
@@ -63,6 +64,7 @@ namespace TinyRoadTrip.Gameplay
 
         private void Awake()
         {
+            bestBeforeRun = SavedBestMeters;
             if (gameManager != null) gameManager.GameOver += Finish;
             if (comboManager != null) comboManager.NearMissAwarded += OnNearMiss;
         }
@@ -95,17 +97,32 @@ namespace TinyRoadTrip.Gameplay
             RefreshHud();
         }
 
-        private void Finish()
-        {
-            if (finished) return;
-            finished = true;
+        // Leaving or restarting from the pause screen, or closing the app, still counts the distance driven.
+        private void OnDisable() => SaveBest();
 
-            BestResult best = BestScore.Submit(run.TotalMeters, SavedBestMeters);
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) SaveBest();
+        }
+
+        private BestResult SaveBest()
+        {
+            // Compared with the best from before this run, so an earlier save in the same run cannot hide a new best.
+            BestResult best = BestScore.Submit(run.TotalMeters, bestBeforeRun);
             if (best.IsNewBest)
             {
                 PlayerPrefs.SetFloat(bestDistanceKey, (float)best.Best);
                 PlayerPrefs.Save();
             }
+            return best;
+        }
+
+        private void Finish()
+        {
+            if (finished) return;
+            finished = true;
+
+            BestResult best = SaveBest();
 
             int coins = coinManager != null ? coinManager.RunCoins : 0;
             LastRun = new RunSummary(run.TotalMeters, best.Best, best.IsNewBest, coins, bestCombo);

@@ -3,6 +3,7 @@ using UnityEngine.Audio;
 using System.Collections;
 using UnityEngine.SceneManagement;
 using System;
+using TinyRoadTrip.Gameplay;
 
 
 
@@ -11,6 +12,9 @@ public class AudioManager : MonoBehaviour
     public static AudioManager instance;
 
     public Sounds[] sounds;
+
+    // Every other sound counts as an effect in the settings.
+    private const string MusicName = "BackgroundMusic";
 
 
     void Awake()
@@ -45,6 +49,22 @@ public class AudioManager : MonoBehaviour
 
         }
 
+        GameSettings.Changed += ApplySettings;
+        ApplySettings();
+
+    }
+
+    private void OnDestroy()
+    {
+        GameSettings.Changed -= ApplySettings;
+    }
+
+    private void ApplySettings()
+    {
+        foreach (Sounds s in sounds)
+        {
+            if (s.source != null) s.source.mute = s.name == MusicName ? !GameSettings.Music : !GameSettings.Effects;
+        }
     }
 
     public void Start()

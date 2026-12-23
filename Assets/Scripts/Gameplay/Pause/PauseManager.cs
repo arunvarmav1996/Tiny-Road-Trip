@@ -16,13 +16,17 @@ namespace TinyRoadTrip.Gameplay
         [Header("UI")]
         [SerializeField] private GameObject pauseButton;
         [SerializeField] private GameObject pausePanel;
+        [Tooltip("\"Leave this run?\" popup, shown over the pause screen before going to the main menu.")]
+        [SerializeField] private GameObject leavePanel;
+        [Tooltip("Gameplay HUD, hidden while the Game Over board is up.")]
+        [SerializeField] private Canvas[] hudCanvases = Array.Empty<Canvas>();
 
         [Header("Behaviour")]
         [Tooltip("Pause when the app loses focus (notification shade, incoming call, app switcher).")]
         [SerializeField] private bool pauseOnFocusLoss = true;
         [Tooltip("Also pause on focus loss inside the Unity Editor (off: clicking another window would pause play mode).")]
         [SerializeField] private bool pauseOnFocusLossInEditor = false;
-        [Tooltip("Android Back / Escape toggles pause.")]
+        [Tooltip("Android Back / Escape: closes the leave popup, toggles pause, or goes to the main menu after a crash.")]
         [SerializeField] private bool backButtonToggles = true;
 
         private float timeScaleBeforePause = 1f;
@@ -36,6 +40,7 @@ namespace TinyRoadTrip.Gameplay
         {
             if (gameManager != null) gameManager.GameOver += OnGameOver;
             if (pausePanel != null) pausePanel.SetActive(false);
+            if (leavePanel != null) leavePanel.SetActive(false);
             if (pauseButton != null) pauseButton.SetActive(true);
         }
 
@@ -50,7 +55,9 @@ namespace TinyRoadTrip.Gameplay
         {
             if (backButtonToggles && Input.GetKeyDown(KeyCode.Escape))
             {
-                if (IsPaused) Resume();
+                if (gameOver) ConfirmLeave();
+                else if (leavePanel != null && leavePanel.activeSelf) CancelLeave();
+                else if (IsPaused) Resume();
                 else Pause();
             }
         }
@@ -95,6 +102,7 @@ namespace TinyRoadTrip.Gameplay
             if (player != null) player.enabled = true;
 
             if (pausePanel != null) pausePanel.SetActive(false);
+            if (leavePanel != null) leavePanel.SetActive(false);
             if (pauseButton != null) pauseButton.SetActive(!gameOver);
             PauseChanged?.Invoke(false);
         }
@@ -106,7 +114,25 @@ namespace TinyRoadTrip.Gameplay
             if (gameManager != null) gameManager.RestartGame();
         }
 
+        // Asks first: a run cannot be continued once it is left.
         public void MainMenu()
+        {
+            if (leavePanel == null)
+            {
+                ConfirmLeave();
+                return;
+            }
+            if (pausePanel != null) pausePanel.SetActive(false);
+            leavePanel.SetActive(true);
+        }
+
+        public void CancelLeave()
+        {
+            if (leavePanel != null) leavePanel.SetActive(false);
+            if (pausePanel != null) pausePanel.SetActive(true);
+        }
+
+        public void ConfirmLeave()
         {
             AudioListener.pause = false;
             if (gameManager != null) gameManager.Close();
@@ -115,6 +141,8 @@ namespace TinyRoadTrip.Gameplay
         private void OnGameOver()
         {
             gameOver = true;
+            foreach (Canvas hud in hudCanvases)
+                if (hud != null) hud.enabled = false;
             if (pauseButton != null) pauseButton.SetActive(false);
         }
     }

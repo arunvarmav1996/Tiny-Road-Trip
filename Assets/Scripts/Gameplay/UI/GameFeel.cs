@@ -78,6 +78,7 @@ namespace TinyRoadTrip.Gameplay
         {
             Shake(crashShakeAmount, crashShakeDuration);
             Flash(crashFlashAlpha);
+            GameSettings.Vibrate();
         }
 
         private void OnShieldSave()

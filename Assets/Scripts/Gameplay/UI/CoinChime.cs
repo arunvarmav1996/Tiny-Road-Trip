@@ -42,7 +42,7 @@ namespace TinyRoadTrip.Gameplay
 
         private void OnCollected(CollectibleDefinition definition, Vector3 position)
         {
-            if (definition.kind != CollectibleKind.Coin) return;
+            if (definition.kind != CollectibleKind.Coin || !GameSettings.Effects) return;
 
             chain = Time.time - lastCoinTime <= chainWindow ? chain + 1 : 0;
             lastCoinTime = Time.time;
