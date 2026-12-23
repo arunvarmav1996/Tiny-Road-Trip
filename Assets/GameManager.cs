@@ -85,6 +85,10 @@ public class GameManager : MonoBehaviour
     public void Close()
     {
         Time.timeScale = 1;
+        // AudioManager survives the scene change, so the driving sounds would play on under the menu music.
+        AudioManager.instance.Stop("BackgroundMusic");
+        AudioManager.instance.Stop("CarRev");
+        AudioManager.instance.Stop("GameOver");
         SceneManager.LoadScene(0);
     }
 
