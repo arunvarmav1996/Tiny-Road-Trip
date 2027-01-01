@@ -116,9 +116,6 @@ public static class SignpostUISetup
         Set(stats, "coinsText", coins);
         Set(stats, "versionText", version);
 
-        AudioSource music = Object.FindFirstObjectByType<AudioSource>();
-        if (music != null && music.GetComponent<MusicSource>() == null) music.gameObject.AddComponent<MusicSource>();
-
         settings.gameObject.SetActive(false);
         exit.gameObject.SetActive(false);
     }

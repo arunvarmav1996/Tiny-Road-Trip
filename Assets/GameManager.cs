@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TinyRoadTrip.Gameplay;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -23,7 +24,6 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1;
-        AudioManager.instance.Play("BackgroundMusic");
         AudioManager.instance.Play("CarRev");
 
         if(GameOverUI != null)
@@ -45,7 +45,6 @@ public class GameManager : MonoBehaviour
             
             AudioManager.instance.Play("PlayerCrash");
             AudioManager.instance.Stop("CarRev");
-            AudioManager.instance.Stop("BackgroundMusic");
 
         }
 
@@ -61,7 +60,7 @@ public class GameManager : MonoBehaviour
 
         GameOver?.Invoke();
 
-        AudioManager.instance.Stop("BackgroundMusic");
+        if (MusicPlayer.Instance != null) MusicPlayer.Instance.StopMusic();
         AudioManager.instance.Stop("CarRev");
         AudioManager.instance.Play("GameOver");
 
@@ -78,6 +77,7 @@ public class GameManager : MonoBehaviour
         if (ObjectSpawner.spawnerInstance != null)
             ObjectSpawner.spawnerInstance.DisableAllObjects();
         Time.timeScale = 1;
+        AudioManager.instance.Stop("GameOver");
         SceneManager.LoadScene(1);
 
     }
@@ -86,7 +86,6 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1;
         // AudioManager survives the scene change, so the driving sounds would play on under the menu music.
-        AudioManager.instance.Stop("BackgroundMusic");
         AudioManager.instance.Stop("CarRev");
         AudioManager.instance.Stop("GameOver");
         SceneManager.LoadScene(0);

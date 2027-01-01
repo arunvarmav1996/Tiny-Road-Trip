@@ -982,7 +982,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4279640906
   m_fontColor: {r: 0.2901961, g: 0.13725491, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1443,7 +1443,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4287424255
+    rgba: 4279712936
   m_fontColor: {r: 0.65882355, g: 0.23529412, b: 0.09019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1663,7 +1663,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4279640906
   m_fontColor: {r: 0.2901961, g: 0.13725491, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1955,7 +1955,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291817983
   m_fontColor: {r: 1, g: 0.94509804, b: 0.8117647, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -4237,6 +4237,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   GameOverUI: {fileID: 566240892}
+--- !u!1 &970638578
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 970638580}
+  - component: {fileID: 970638579}
+  m_Layer: 0
+  m_Name: MusicPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &970638579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970638578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f16b3ac8023644782081b66704c5e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TinyRoadTrip.Gameplay.MusicPlayer
+  library: {fileID: 11400000, guid: 52befc16701906d4d90f2816490ae1f8, type: 2}
+  sceneCue: 1
+--- !u!4 &970638580
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970638578}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &979501639
 GameObject:
   m_ObjectHideFlags: 0
@@ -4269,37 +4315,31 @@ MonoBehaviour:
   sounds:
   - name: PlayerCrash
     clip: {fileID: 8300000, guid: ca27cf83e7106d842a35a2e0d12803b3, type: 3}
-    volume: 1
+    volume: 0.9
     pitch: 1
     loop: 0
     source: {fileID: 0}
-  - name: BackgroundMusic
-    clip: {fileID: 8300000, guid: 20b4b58e22c18884195c88fdf531e70d, type: 3}
-    volume: 1
-    pitch: 1
-    loop: 1
-    source: {fileID: 0}
   - name: CarRev
     clip: {fileID: 8300000, guid: e29f3343e452dd94ca33cb6ffac7fb99, type: 3}
-    volume: 1
+    volume: 0.22
     pitch: 1
     loop: 1
     source: {fileID: 0}
   - name: Whoosh
     clip: {fileID: 8300000, guid: c759af51791414f489f89bc33f35b998, type: 3}
-    volume: 1
+    volume: 0.55
     pitch: 1
     loop: 0
     source: {fileID: 0}
   - name: Siren
     clip: {fileID: 8300000, guid: eb1f46d597fb10941ad06ea7c0f288cf, type: 3}
-    volume: 1
+    volume: 0.4
     pitch: 1
     loop: 0
     source: {fileID: 0}
   - name: GameOver
-    clip: {fileID: 8300000, guid: 4f1631fa1ab965147b1fb76689bbbee6, type: 3}
-    volume: 1
+    clip: {fileID: 8300000, guid: b4f7839d288f9d8478bba8435edf47f0, type: 3}
+    volume: 0.6
     pitch: 1
     loop: 0
     source: {fileID: 0}
@@ -4801,7 +4841,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281180867
+    rgba: 4279640906
   m_fontColor: {r: 0.2901961, g: 0.13725491, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -5336,7 +5376,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291817983
   m_fontColor: {r: 1, g: 0.94509804, b: 0.8117647, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6049,7 +6089,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4279640906
   m_fontColor: {r: 0.2901961, g: 0.13725491, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6261,7 +6301,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291817983
   m_fontColor: {r: 1, g: 0.94509804, b: 0.8117647, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6525,7 +6565,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279652772
+    rgba: 4279712936
   m_fontColor: {r: 0.65882355, g: 0.23529412, b: 0.09019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6966,7 +7006,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279652772
+    rgba: 4279712936
   m_fontColor: {r: 0.65882355, g: 0.23529412, b: 0.09019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7276,7 +7316,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279652772
+    rgba: 4279712936
   m_fontColor: {r: 0.65882355, g: 0.23529412, b: 0.09019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7784,7 +7824,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291817983
   m_fontColor: {r: 1, g: 0.94509804, b: 0.8117647, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -8382,7 +8422,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4279640906
   m_fontColor: {r: 0.2901961, g: 0.13725491, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -8790,7 +8830,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279652772
+    rgba: 4279712936
   m_fontColor: {r: 0.65882355, g: 0.23529412, b: 0.09019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -9130,7 +9170,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4279640906
   m_fontColor: {r: 0.2901961, g: 0.13725491, b: 0.08627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -10444,3 +10484,4 @@ SceneRoots:
   - {fileID: 1300829330}
   - {fileID: 1957037295}
   - {fileID: 2115840665}
+  - {fileID: 970638580}

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da67909654af62c41846d135ce41ca44, type: 3}
+  m_Name: MusicLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::TinyRoadTrip.Gameplay.MusicLibrary
+  menuTrack: {fileID: 8300000, guid: fdac4dbbc33987e4ca0c2ce6d05dfe2a, type: 3}
+  runTrack: {fileID: 8300000, guid: 87bdbc8bea0470e408c520daa9552538, type: 3}
+  menuLevel: 0.8
+  runLevel: 0.6
+  pausedShare: 0.35
+  changeFade: 0.8
+  pauseFade: 0.3
+  crashFade: 0.25
+  tracks:
+  - clip: {fileID: 8300000, guid: 0eb6057b52629264fa18676f69d3de40, type: 3}
+    gain: 0.43651584
+  - clip: {fileID: 8300000, guid: d82b4009249bb5847a60a2ca8bb88ff2, type: 3}
+    gain: 0.5956622
+  - clip: {fileID: 8300000, guid: 0dcba922a7c6b09409c9894b52e23507, type: 3}
+    gain: 0.58884364
+  - clip: {fileID: 8300000, guid: 08162b151b507814db03fd631f606f21, type: 3}
+    gain: 0.7585776
+  - clip: {fileID: 8300000, guid: 2c45dd764cd21de4aa28438d3bfa396a, type: 3}
+    gain: 1
+  - clip: {fileID: 8300000, guid: 8e9644f0ae36cd54dad702e622df5d35, type: 3}
+    gain: 0.67608297
+  - clip: {fileID: 8300000, guid: c2a188f1cd4ee1c4dacec1936c4dea0e, type: 3}
+    gain: 0.9120109
+  - clip: {fileID: 8300000, guid: a1d33d562acf7e34e9af8efaf0f6517b, type: 3}
+    gain: 0.6839116
+  - clip: {fileID: 8300000, guid: c4e43916830538843bb045c164358da1, type: 3}
+    gain: 0.97723716
+  - clip: {fileID: 8300000, guid: 87bdbc8bea0470e408c520daa9552538, type: 3}
+    gain: 0.691831
+  - clip: {fileID: 8300000, guid: fdac4dbbc33987e4ca0c2ce6d05dfe2a, type: 3}
+    gain: 0.691831
