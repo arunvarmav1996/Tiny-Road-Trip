@@ -13,8 +13,7 @@ public class AudioManager : MonoBehaviour
 
     public Sounds[] sounds;
 
-    // Every other sound counts as an effect in the settings.
-    private const string MusicName = "BackgroundMusic";
+    // Sound effects only; music is played by MusicPlayer.
 
 
     void Awake()
@@ -63,7 +62,7 @@ public class AudioManager : MonoBehaviour
     {
         foreach (Sounds s in sounds)
         {
-            if (s.source != null) s.source.mute = s.name == MusicName ? !GameSettings.Music : !GameSettings.Effects;
+            if (s.source != null) s.source.mute = !GameSettings.Effects;
         }
     }
 
